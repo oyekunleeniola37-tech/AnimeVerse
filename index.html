@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b18" />
+  <meta name="description" content="AnimeVerse — chat with anime-inspired AI characters and create your own." />
+  <title>AnimeVerse — Anime Character Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span><span>Anime<span class="brand-accent">Verse</span></span></a>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Discover</button>
+      <button class="nav-item" data-view="create"><span>＋</span> Create character</button>
+      <div class="side-label">YOUR SPACE</div>
+      <div class="side-note">Your chats will appear here when accounts and cloud storage are connected.</div>
+      <div class="sidebar-bottom"><div class="avatar tiny">AV</div><div><strong>Guest mode</strong><small>Preview version</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-brand" id="mobileHome">✦ Anime<span>Verse</span></button>
+        <div class="top-actions"><span class="preview-pill">EARLY PREVIEW</span><button class="login-button" id="loginBtn">Log in</button></div>
+      </header>
+
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow">YOUR ANIME WORLD STARTS HERE</div><h1>Meet your next<br/><span>favourite character.</span></h1><p>Choose a character, start a conversation, or bring an original character to life.</p><button class="primary-button" id="exploreBtn">Explore characters <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-symbol">✦</div><div class="hero-caption">A universe of stories<br/><b>awaits you.</b></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">PICK YOUR CONVERSATION</div><h2>Popular characters</h2></div><span class="muted">Choose one to begin</span></div>
+        <div class="character-grid" id="characterGrid"></div>
+        <div class="create-banner"><div><div class="eyebrow">YOUR IMAGINATION, YOUR RULES</div><h3>Have a character in mind?</h3><p>Create an original character with their own name and personality.</p></div><button class="secondary-button" id="createBannerBtn">Create character <span>＋</span></button></div>
+      </section>
+
+      <section id="chatView" class="view hidden">
+        <button class="back-button" id="backHome">← Back to discover</button>
+        <div class="chat-layout">
+          <div class="chat-character-card" id="chatCharacterCard"></div>
+          <div class="chat-panel">
+            <div class="chat-header"><div><div class="eyebrow">PRIVATE PREVIEW CHAT</div><h2 id="chatTitle">Character chat</h2></div><span class="online-dot">DEMO</span></div>
+            <div class="messages" id="messages"><div class="welcome-message">Your conversation starts here. Say hello!</div></div>
+            <form class="composer" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Write a message..." maxlength="500"/><button class="send-button" aria-label="Send message">➤</button></form>
+            <div class="chat-disclaimer">Demo replies are scripted. Connect an AI service to enable dynamic character conversations.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="createView" class="view hidden">
+        <button class="back-button" id="backHomeFromCreate">← Back to discover</button>
+        <div class="form-wrap"><div class="eyebrow">MAKE SOMEONE NEW</div><h1>Create a character</h1><p class="muted">Give your character a name and a personality. You can add more details later.</p>
+          <form id="createForm" class="character-form"><label>Character name<input id="newName" required maxlength="32" placeholder="e.g. Kairo Nightfall"/></label><label>Short description<input id="newDescription" maxlength="80" placeholder="e.g. A quiet swordsman from a lost kingdom"/></label><label>Personality<textarea id="newPersonality" required maxlength="500" rows="5" placeholder="Describe how your character speaks and behaves..."></textarea></label><label>Character greeting<input id="newGreeting" maxlength="160" placeholder="e.g. You are finally here."/></label><button class="primary-button" type="submit">Create character <span>✦</span></button><p class="form-hint">Characters created here are stored only in this browser preview. Shared accounts and cloud saving come in the next build.</p></form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
